@@ -1,0 +1,75 @@
+{
+    "name": "parlam/tms-contenthub-sdk",
+    "description": "PHP client for the Parlam TMS Content Hub public API. Authenticates with the Content Hub token alone: the zone inside the token resolves the address, so there is nothing else to configure.",
+    "type": "library",
+    "license": "Apache-2.0",
+    "keywords": ["parlam", "tms", "content hub", "tms content hub", "translation", "localization", "api", "sdk", "psr-18"],
+    "homepage": "https://www.parlam.com",
+    "authors": [
+        {
+            "name": "Parlam",
+            "homepage": "https://www.parlam.com"
+        }
+    ],
+    "support": {
+        "source": "https://github.com/parlam-com/tms-contenthub-sdk-php",
+        "issues": "https://github.com/parlam-com/tms-contenthub-sdk-php/issues"
+    },
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*",
+        "php-http/discovery": "^1.19",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/http-message": "^1.1 || ^2.0"
+    },
+    "require-dev": {
+        "ext-zip": "*",
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "guzzlehttp/guzzle": "^7.8",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpunit/phpunit": "^10.5 || ^11.0",
+        "symfony/http-client": "^6.4 || ^7.0"
+    },
+    "suggest": {
+        "guzzlehttp/guzzle": "A PSR-18 client found automatically; also the client ParlamTmsContentHubClient::withProxy() configures for a proxy.",
+        "symfony/http-client": "An alternative PSR-18 client (with nyholm/psr7 or guzzlehttp/psr7 for the PSR-17 factories); also supported by ParlamTmsContentHubClient::withProxy()."
+    },
+    "autoload": {
+        "psr-4": {
+            "Parlam\\TMS\\ContentHub\\SDK\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Parlam\\TMS\\ContentHub\\SDK\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": false
+        }
+    },
+    "scripts": {
+        "test": "phpunit --testsuite unit",
+        "test:integration": "phpunit --testsuite integration",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs:fix": "php-cs-fixer fix",
+        "check": [
+            "@cs",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "scripts-descriptions": {
+        "test": "Runs the unit test suite (no network).",
+        "test:integration": "Runs the integration suite against a real Content Hub; skipped unless PARLAM_TMS_CONTENTHUB_TOKEN is set.",
+        "analyse": "Runs PHPStan at level max.",
+        "cs": "Checks the code style (PSR-12 plus the project rules) without changing anything.",
+        "cs:fix": "Fixes the code style in place.",
+        "check": "Code style, static analysis and unit tests, in that order."
+    }
+}
